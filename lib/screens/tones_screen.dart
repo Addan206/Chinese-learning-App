@@ -37,10 +37,10 @@ class _TonesScreenState extends State<TonesScreen>
 
   // ── Tone explanation examples (the mā má mǎ mà set) ─────────
   static const _moreExamples = [
-    [{'zh':'书','py':'shū','en':'Book'},{'zh':'飞','py':'fēi','en':'Fly'},{'zh':'高','py':'gāo','en':'Tall'}],
-    [{'zh':'来','py':'lái','en':'Come'},{'zh':'人','py':'rén','en':'Person'},{'zh':'学','py':'xué','en':'Study'}],
-    [{'zh':'你','py':'nǐ','en':'You'},{'zh':'水','py':'shuǐ','en':'Water'},{'zh':'走','py':'zǒu','en':'Walk'}],
-    [{'zh':'是','py':'shì','en':'Is'},{'zh':'去','py':'qù','en':'Go'},{'zh':'大','py':'dà','en':'Big'}],
+    [{'zh':'书','py':'shū','en':'Book'},{'zh':'飞','py':'fēi','en':'Fly'},{'zh':'妈','py':'mā','en':'Mom'}],
+    [{'zh':'来','py':'lái','en':'Come'},{'zh':'人','py':'rén','en':'Person'},{'zh':'麻','py':'má','en':'Hemp'}],
+    [{'zh':'你','py':'nǐ','en':'You'},{'zh':'水','py':'shuǐ','en':'Water'},{'zh':'马','py':'mǎ','en':'Horse'}],
+    [{'zh':'是','py':'shì','en':'Is'},{'zh':'去','py':'qù','en':'Go'},{'zh':'骂','py':'mà','en':'Scold'}],
     [{'zh':'的','py':'de','en':'Possessive'},{'zh':'了','py':'le','en':'Completion'},{'zh':'吗','py':'ma','en':'Question'}],
   ];
 
@@ -151,7 +151,7 @@ class _TonesScreenState extends State<TonesScreen>
     if (toneNum >= 0) {
       await _tts.speakWithTone(text, toneNum);
     } else {
-      await _tts.speak(text, rate: 0.45);
+      await _tts.speak(text);
     }
     if (mounted) setState(() => _playingId = null);
   }
